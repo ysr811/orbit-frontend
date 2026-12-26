@@ -7,28 +7,28 @@ import { cn } from "@/lib/utils";
 
 const FEATURES = [
   {
-    id: "instant-access",
-    title: "الوصول الفوري بدون تسجيل دخول أو تعقيد",
+    id: "instant-download",
+    title: "وصول فوري وتحميل مباشر بدون تسجيل",
     description:
-      "افتح المنصة وصل إلى ملزمتك مباشرة في ثوانٍ، دون الحاجة لإنشاء حساب أو البحث وسط روابط وقنوات تيليجرام المبعثرة.",
+      "افتح المنصة وحمّل محاضراتك مباشرة بضغطة زر واحدة، دون الحاجة لإنشاء حساب أو البحث في الروابط المؤقتة.",
     image: "/features/features-1.jpeg",
-    imageAlt: "الوصول الفوري إلى الملازم الدراسية من الجوال بدون تسجيل دخول",
+    imageAlt: "واجهة الملازم بعرض البطاقات على الجوال مع زر التحميل المباشر لكل محاضرة",
   },
   {
-    id: "smart-organization",
-    title: "تنظيم ذكي حسب التخصص والمستوى والترم",
+    id: "smart-filtering",
+    title: "فلترة دقيقة وعرض مرن يناسب مذاكرتك",
     description:
-      "كل مقرر وأستاذ في مكانه الصحيح حسب تخصصك ومستواك وفصلك الدراسي، بعيداً عن فوضى المجلدات وتشتت الملفات.",
+      "ابحث باسم الملزمة أو الدكتور وصفِّ النتائج حسب تخصصك ومستواك وفصلك الدراسي، مع حرية التبديل بين عرض البطاقات أو القائمة.",
     image: "/features/features-2.jpeg",
-    imageAlt: "هيكل تنظيمي ذكي للمقررات حسب التخصص والمستوى والفصل الدراسي",
+    imageAlt: "تصفية المقررات وعرض المحاضرات مرتبة في قائمة مدمجة مع شريط البحث",
   },
   {
-    id: "drive-sync",
-    title: "تحديث تلقائي ومستمر من Google Drive",
+    id: "curriculum-in-pocket",
+    title: "كل منهجك الجامعي في جيبك",
     description:
-      "مزامنة تلقائية ومستمرة مع ملفات الدفعات المعتمدة على Google Drive لتصلك أحدث الملازم والمراجعات طوال الفصل دون تأخير.",
+      "بوابة أكاديمية موحّدة لطلاب كلية الحاسبات وتقنية المعلومات تجمع مقرراتك في مكان واحد وتغنيك عن التشتت في مجموعات الدردشة.",
     image: "/features/features-3.jpeg",
-    imageAlt: "مزامنة وتحديث تلقائي مستمر للملازم من Google Drive",
+    imageAlt: "هاتف في جيب الطالب يعرض عبارة كل المنهج في جيبك لمنصة أوربيت",
   },
 ];
 
@@ -46,7 +46,7 @@ export default function FeaturesGrid() {
             id="platform-capabilities-heading"
             className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-foreground tracking-tight leading-[1.3]"
           >
-           لماذا منصة اوربيت ؟
+            لماذا منصة اوربيت ؟
           </h2>
 
           <div className="flex flex-col gap-3">
@@ -68,14 +68,15 @@ export default function FeaturesGrid() {
                   }}
                   className={cn(
                     "gap-0 cursor-pointer select-none outline-none transition-all duration-200 border-3 focus-visible:border-ring",
-                    "bg-white border-white hover:bg-gray-100")}
+                    "bg-white border-white hover:bg-gray-100",
+                  )}
                 >
                   <h3
                     className={cn(
                       "text-base sm:text-lg font-bold leading-snug transition-colors duration-200",
                       isActive
                         ? "text-foreground"
-                        : "text-foreground/80 group-hover/card:text-foreground"
+                        : "text-foreground/80 group-hover/card:text-foreground",
                     )}
                   >
                     {item.title}
@@ -88,7 +89,7 @@ export default function FeaturesGrid() {
                       "grid transition-[grid-template-rows,opacity,margin] duration-300 ease-out",
                       isActive
                         ? "grid-rows-[1fr] opacity-100 mt-2"
-                        : "grid-rows-[0fr] opacity-0 mt-0"
+                        : "grid-rows-[0fr] opacity-0 mt-0",
                     )}
                   >
                     <div className="overflow-hidden">
@@ -104,10 +105,7 @@ export default function FeaturesGrid() {
         </div>
 
         <div className="md:col-span-6 lg:col-span-6 w-full max-w-md md:max-w-none mx-auto">
-          <Card
-            padding="none"
-            className="p-1 rounded-3xl bg-white dark:bg-card border border-white dark:border-border"
-          >
+          <Card padding="none">
             <div className="relative w-full aspect-[1536/1716] rounded-2xl overflow-hidden">
               {FEATURES.map((item, index) => {
                 const isActive = activeIndex === index;
@@ -122,7 +120,7 @@ export default function FeaturesGrid() {
                       "object-cover transition-all duration-300 ease-out",
                       isActive
                         ? "opacity-100 scale-100"
-                        : "opacity-0 scale-[1.02] pointer-events-none"
+                        : "opacity-0 scale-[1.02] pointer-events-none",
                     )}
                   />
                 );

@@ -5,6 +5,7 @@ import { Separator } from "@/components/ui/separator";
 const FOOTER_LINKS = [
   { label: "الرئيسية", href: "/" },
   { label: "الملازم", href: "/materials" },
+  { label: "الخطة الدراسية", href: "/study-plan" },
   { label: "المقالات", href: "/decs" },
   { label: "من نحن", href: "/decs/about-us" },
   { label: "دليل المندوبين", href: "/decs/delegates-guide" },

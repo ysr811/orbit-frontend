@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import Image from "next/image";
 import { ArrowLeft } from "lucide-react";
 import {
   participatingBatches,
@@ -199,44 +198,28 @@ export default function Contributors() {
             </div>
           </Card>
 
-          <Card
-            padding="none"
-            className="lg:col-span-6"
-          >
-            <div className="relative h-full min-h-64 rounded-2xl overflow-hidden bg-[#0B0E2A] p-6 sm:p-8 flex flex-col justify-between gap-6 items-start text-start">
-
-              <div className="relative z-10 flex flex-col items-start gap-2.5">
-                <h3 className="text-xl sm:text-2xl font-extrabold text-white tracking-tight leading-snug">
-                  ساهم في مساعدة زملائك
-                </h3>
-                <p className="text-sm sm:text-base text-white/85 leading-relaxed">
-                  ارفع ملزمة أو نظّم مقرراً بالتنسيق المعتمد، وسهّل الوصول
-                  للمحتوى الدراسي على كل طالب يأتي بعدك.
-                </p>
-              </div>
-
-              <div className="relative z-10 w-full flex flex-wrap items-center justify-start gap-2.5 pt-2">
-                <Button
-                  variant="secondary"
-                  size="default"
-                  render={<Link href="/decs/delegates-guide" />}
-                  icon={
-                    <ArrowLeft className="transition-transform duration-200 group-hover/button:-translate-x-1" />
-                  }
-                  iconPosition="end"
-                >
-                  دليل مندوبي الدفعات
-                </Button>
-
-                <Button
-                  variant="ghost"
-                  size="default"
-                  render={<Link href="/decs/indexing-guide" />}
-                >
-                  دليل الفهرسة
-                </Button>
-              </div>
+          <Card className="lg:col-span-6 p-6 sm:p-8 rounded-3xl justify-between gap-6 items-start text-start bg-white dark:bg-card border-white dark:border-border">
+            <div className="flex flex-col items-start gap-2.5">
+              <h3 className="text-xl sm:text-2xl font-extrabold text-foreground tracking-tight leading-snug">
+                ساهم في مساعدة زملائك
+              </h3>
+              <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
+                ارفع ملزمة أو نظّم مقرراً بالتنسيق المعتمد، وسهّل الوصول
+                للمحتوى الدراسي على كل طالب يأتي بعدك.
+              </p>
             </div>
+
+            <Button
+              variant="default"
+              size="lg"
+              render={<Link href="/decs/delegates-guide" />}
+              icon={
+                <ArrowLeft className="transition-transform duration-200 group-hover/button:-translate-x-1" />
+              }
+              iconPosition="end"
+            >
+              دليل المساهمين
+            </Button>
           </Card>
         </div>
       </TooltipProvider>

@@ -16,6 +16,7 @@ import {
 import {
   BookOpen,
   FileText,
+  GraduationCap,
   Home,
   Info,
   Menu,
@@ -31,6 +32,7 @@ const PreferencesModal = dynamic(
 const navLinks = [
   { name: "الرئيسية", href: "/", icon: Home },
   { name: "الملازم", href: "/materials", icon: BookOpen },
+  { name: "الخطة الدراسية", href: "/study-plan", icon: GraduationCap },
   { name: "المقالات", href: "/decs", icon: FileText },
   { name: "من نحن", href: "/decs/about-us", icon: Info },
 ];

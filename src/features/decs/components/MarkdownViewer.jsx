@@ -1,4 +1,5 @@
 import React from "react";
+import Link from "next/link";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { MessageCircle } from "lucide-react";
@@ -130,6 +131,16 @@ export default function MarkdownViewer({ content }) {
                   <MessageCircle className="size-4 shrink-0" />
                   <span>{children}</span>
                 </a>
+              );
+            }
+            if (href.startsWith("/")) {
+              return (
+                <Link
+                  href={href}
+                  className="text-primary hover:underline font-semibold"
+                >
+                  {children}
+                </Link>
               );
             }
             return (
