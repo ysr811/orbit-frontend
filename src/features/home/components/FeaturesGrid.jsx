@@ -1,18 +1,18 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import { Card } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
 
 const FEATURES = [
   {
-    id: "instant-download",
-    title: "وصول فوري وتحميل مباشر بدون تسجيل",
+    id: "curriculum-in-pocket",
+    title: "كل منهجك الجامعي في جيبك",
     description:
-      "افتح المنصة وحمّل محاضراتك مباشرة بضغطة زر واحدة، دون الحاجة لإنشاء حساب أو البحث في الروابط المؤقتة.",
-    image: "/features/features-1.jpeg",
-    imageAlt: "واجهة الملازم بعرض البطاقات على الجوال مع زر التحميل المباشر لكل محاضرة",
+      "بوابة أكاديمية موحّدة لطلاب كلية الحاسبات وتقنية المعلومات تجمع مقرراتك في مكان واحد وتغنيك عن التشتت في مجموعات الدردشة.",
+    image: "/features/features-3.jpeg",
+    imageAlt: "هاتف في جيب الطالب يعرض عبارة كل المنهج في جيبك لمنصة أوربيت",
   },
   {
     id: "smart-filtering",
@@ -23,21 +23,38 @@ const FEATURES = [
     imageAlt: "تصفية المقررات وعرض المحاضرات مرتبة في قائمة مدمجة مع شريط البحث",
   },
   {
-    id: "curriculum-in-pocket",
-    title: "كل منهجك الجامعي في جيبك",
+    id: "instant-download",
+    title: "وصول فوري وتحميل مباشر بدون تسجيل",
     description:
-      "بوابة أكاديمية موحّدة لطلاب كلية الحاسبات وتقنية المعلومات تجمع مقرراتك في مكان واحد وتغنيك عن التشتت في مجموعات الدردشة.",
-    image: "/features/features-3.jpeg",
-    imageAlt: "هاتف في جيب الطالب يعرض عبارة كل المنهج في جيبك لمنصة أوربيت",
+      "افتح المنصة وحمّل محاضراتك مباشرة بضغطة زر واحدة، دون الحاجة لإنشاء حساب أو البحث في الروابط المؤقتة.",
+    image: "/features/features-1.jpeg",
+    imageAlt: "واجهة الملازم بعرض البطاقات على الجوال مع زر التحميل المباشر لكل محاضرة",
   },
 ];
 
+const AUTO_ROTATE_MS = 5000;
+
 export default function FeaturesGrid() {
   const [activeIndex, setActiveIndex] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
+
+  useEffect(() => {
+    if (isPaused) return;
+    const timer = setTimeout(() => {
+      setActiveIndex((prev) => (prev + 1) % FEATURES.length);
+    }, AUTO_ROTATE_MS);
+    return () => clearTimeout(timer);
+  }, [activeIndex, isPaused]);
 
   return (
     <section
       aria-labelledby="platform-capabilities-heading"
+      onPointerEnter={(e) => {
+        if (e.pointerType === "mouse") setIsPaused(true);
+      }}
+      onPointerLeave={(e) => {
+        if (e.pointerType === "mouse") setIsPaused(false);
+      }}
       className="w-full max-w-6xl mx-auto py-4 sm:py-6"
     >
       <div className="grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-10 lg:gap-14 items-center">
