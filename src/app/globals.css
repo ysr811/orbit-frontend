@@ -155,3 +155,7 @@ html.scroll-locked body {
   height: 100dvh !important;
   overscroll-behavior: none;
 }
+
+html {
+scrollbar-gutter: stable;
+}
