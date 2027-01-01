@@ -6,6 +6,7 @@ import {
   individualContributors,
 } from "@/data/contributors";
 import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
+import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 
@@ -44,13 +45,14 @@ export default function ContributorsView() {
           المساهمون
         </h1>
         <p className="text-sm sm:text-base text-muted-foreground leading-relaxed max-w-2xl">
-          شكراً لكل طالب ومندوب ودفعة شاركوا في جمع الملازم وتنظيم المقررات
-          وتطوير هذه المبادرة الطلابية؛ منصة أوربيت صُممت منكم ولكم{" "}
+          شكراً لكل طالب ومندوب ودفعة ومطور ساهم بوقته وجهده في جمع الملازم
+          وتنظيم المقررات وتطوير هذه المنصة؛ منصة أوربيت بُنيت منكم ولكم{" "}
           <Heart
             className="inline-block size-4 text-primary fill-primary align-middle"
             aria-hidden="true"
           />
-          ، وبعطائكم يستمر أثرها لكل طالب يأتي بعدكم.
+          ، وبفضل عطائكم المستمر تبقى مرجعاً يسهّل الطريق لكل طلاب كلية الحاسبات
+          وتقنية المعلومات ومن يأتي بعدكم.
         </p>
       </div>
 
@@ -65,14 +67,14 @@ export default function ContributorsView() {
           الدفعات المشاركة
         </h2>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4">
           {participatingBatches.map((batch) => {
             const hasLink = Boolean(batch.href);
             return (
               <Card
                 key={batch.id}
                 interactive={hasLink}
-                className="relative flex-row items-center justify-between gap-4 p-5 sm:p-6 bg-card border-border"
+                className="relative items-center text-center gap-3.5 p-5 sm:p-6 bg-card border-border"
               >
                 {hasLink && (
                   <a
@@ -84,32 +86,30 @@ export default function ContributorsView() {
                   />
                 )}
 
-                <div className="flex items-center gap-4 min-w-0 flex-1 pointer-events-none">
-                  <Avatar className="size-14 rounded-xl bg-muted ring-1 ring-input shrink-0">
-                    <AvatarImage src={batch.image} alt={batch.name} />
-                    <AvatarFallback colorKey={batch.name}>
-                      {getInitials(batch.name)}
-                    </AvatarFallback>
-                  </Avatar>
-
-                  <div className="min-w-0 flex-1 flex flex-col gap-0.5">
-                    <h3 className="text-base font-bold text-foreground truncate">
-                      {batch.name}
-                    </h3>
-                    {batch.subtitle && (
-                      <p className="text-xs sm:text-sm text-muted-foreground truncate">
-                        {batch.subtitle}
-                      </p>
-                    )}
-                  </div>
-                </div>
-
                 {hasLink && (
                   <ArrowUpLeft
-                    className="size-4 text-muted-foreground group-hover/card:text-primary transition-colors shrink-0 pointer-events-none"
+                    className="absolute top-3.5 left-3.5 size-4 text-muted-foreground/70 group-hover/card:text-primary transition-colors pointer-events-none"
                     aria-hidden="true"
                   />
                 )}
+
+                <Avatar className="size-16 sm:size-20 rounded-2xl bg-muted ring-1 ring-border/70 shrink-0 pointer-events-none">
+                  <AvatarImage src={batch.image} alt={batch.name} />
+                  <AvatarFallback colorKey={batch.name}>
+                    {getInitials(batch.name)}
+                  </AvatarFallback>
+                </Avatar>
+
+                <div className="flex flex-col items-center gap-2 min-w-0 w-full pointer-events-none">
+                  <h3 className="text-sm sm:text-base font-bold text-foreground leading-snug line-clamp-1">
+                    {batch.name}
+                  </h3>
+                  {batch.subtitle && (
+                    <Badge variant="secondary" size="sm">
+                      {batch.subtitle}
+                    </Badge>
+                  )}
+                </div>
               </Card>
             );
           })}
