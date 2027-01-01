@@ -2,7 +2,6 @@ import Link from "next/link";
 import { ArrowRight, Download, ExternalLink } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
-  abbreviateSubject,
   cleanFileTitle,
   getDriveUrls,
   getLevelLabel,
@@ -10,6 +9,7 @@ import {
   getSemesterLabel,
 } from "@/lib/academics";
 import { getFileFormatMeta } from "../utils/fileFormat";
+import InfoDialog from "./InfoDialog";
 import PreviewFrame from "./PreviewFrame";
 
 function formatPageCount(count) {
@@ -25,32 +25,53 @@ export default function MaterialDetailView({ material }) {
   const pageCount = Number(material.pages ?? material.pageCount);
   const { viewUrl, previewUrl, downloadUrl } = getDriveUrls(
     material.driveId,
-    material.mimeType
+    material.mimeType,
   );
 
-  const metaParts = [
-    format.label,
-    abbreviateSubject(material.subject),
-    material.instructor,
-    getMajorLabel(material.major),
-    getLevelLabel(material.level),
-    getSemesterLabel(material.semester),
-    material.sizeMB ? `${material.sizeMB} MB` : "",
-    pageCount > 0 ? formatPageCount(pageCount) : "",
-  ].filter(Boolean);
+  const detailRows = [
+    { label: "المادة", value: material.subject },
+    { label: "الأستاذ", value: material.instructor },
+    { label: "التخصص", value: getMajorLabel(material.major) },
+    { label: "المستوى", value: getLevelLabel(material.level) },
+    { label: "الترم", value: getSemesterLabel(material.semester) },
+    { label: "الصيغة", value: format.label },
+    { label: "الحجم", value: material.sizeMB ? `${material.sizeMB} MB` : "" },
+    {
+      label: "عدد الصفحات",
+      value: pageCount > 0 ? formatPageCount(pageCount) : "",
+    },
+  ].filter((row) => Boolean(row.value));
 
   return (
-    <div className="w-full max-w-5xl mx-auto flex flex-col gap-5 mt-4 font-cairo">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <Button
-          variant="ghost"
-          icon={<ArrowRight />}
-          render={<Link href="/materials" />}
-        >
-          العودة للملازم
-        </Button>
+    <div className="w-full flex flex-col gap-2.5 font-cairo">
+      <div className="flex flex-wrap items-center justify-between gap-2 md:grid md:grid-cols-[1fr_auto_1fr] md:items-center md:gap-4">
+        <div className="md:justify-self-start">
+          <Button
+            variant="ghost"
+            icon={<ArrowRight />}
+            render={<Link href="/materials" />}
+          >
+            العودة للملازم
+          </Button>
+        </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex min-w-0 items-center justify-center gap-1.5 sm:gap-2 md:justify-self-center">
+          <h1
+            dir="auto"
+            title={displayTitle}
+            className="hidden md:block max-w-xs lg:max-w-md xl:max-w-lg truncate text-sm lg:text-base font-bold text-foreground"
+          >
+            {displayTitle}
+          </h1>
+
+          {pageCount > 0 && (
+            <p className="hidden md:block shrink-0">• {formatPageCount(pageCount)}</p>
+          )}
+
+          <InfoDialog title={displayTitle} details={detailRows} />
+        </div>
+
+        <div className="flex items-center gap-1.5 sm:gap-2 md:justify-self-end">
           <Button
             variant="ghost"
             icon={<ExternalLink />}
@@ -58,7 +79,7 @@ export default function MaterialDetailView({ material }) {
               <a href={viewUrl} target="_blank" rel="noopener noreferrer" />
             }
           >
-            فتح في Drive
+            عرض على درايف
           </Button>
 
           <Button
@@ -72,28 +93,6 @@ export default function MaterialDetailView({ material }) {
           </Button>
         </div>
       </div>
-
-      <header className="pb-4 border-b border-border/60">
-        <div className="min-w-0 flex flex-col gap-1.5">
-          <h1
-            dir="auto"
-            className="text-xl sm:text-2xl font-bold text-foreground leading-snug wrap-break-word"
-          >
-            {displayTitle}
-          </h1>
-
-          {metaParts.length > 0 && (
-            <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs sm:text-sm text-muted-foreground">
-              {metaParts.map((part, idx) => (
-                <span key={idx} className="inline-flex items-center gap-2">
-                  {idx > 0 && <span aria-hidden="true">•</span>}
-                  <span>{part}</span>
-                </span>
-              ))}
-            </div>
-          )}
-        </div>
-      </header>
 
       <PreviewFrame previewUrl={previewUrl} title={displayTitle} />
     </div>

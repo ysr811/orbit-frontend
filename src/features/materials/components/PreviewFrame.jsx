@@ -28,7 +28,7 @@ export default function PreviewFrame({ previewUrl, title }) {
   };
 
   return (
-    <div className="relative w-full h-[70dvh] min-h-[480px] lg:h-[78dvh] rounded-2xl border border-border bg-card overflow-hidden">
+    <div className="relative w-full h-[calc(100dvh-8.5rem)] sm:h-[calc(100dvh-9.5rem)] min-h-[480px] rounded-2xl border border-border bg-card overflow-hidden">
       <div
         aria-hidden="true"
         className={cn(

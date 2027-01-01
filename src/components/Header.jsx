@@ -95,6 +95,7 @@ export default function Header() {
     isMobileMenuOpen ||
     (isCurrentPath ? scrollState.visible : true);
   const isTransparentHero = pathname === "/" && !isScrolled;
+  const isMaterialsPage = pathname?.startsWith("/materials");
 
   return (
     <header
@@ -176,14 +177,19 @@ export default function Header() {
           </Button>
 
           <Button
+            variant={isMaterialsPage ? "ghost" : "default"}
             className={cn(
               "hidden lg:flex",
               isTransparentHero && "bg-white text-slate-950 hover:bg-white/90"
             )}
-            render={<Link href="/materials" />}
+            render={
+              <Link
+                href={isMaterialsPage ? "/decs/delegates-guide" : "/materials"}
+              />
+            }
             size="default"
           >
-            تصفح الملازم
+            {isMaterialsPage ? "ساهم الان" : "تصفح الملازم"}
           </Button>
 
           {/* Mobile Navigation Menu Trigger */}

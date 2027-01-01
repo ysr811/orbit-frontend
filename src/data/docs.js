@@ -28,7 +28,7 @@ export const docsList = [
   },
   {
     slug: "indexing-guide",
-    title: "تنظيم Google Drive",
+    title: "تنظيم الملفات",
     description:
       "هيكل المجلدات المعتمد، الاختصارات المشتركة، والتحديث التلقائي للفهرس.",
     lastUpdated: "27 ديسمبر 2026",
