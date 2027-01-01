@@ -135,7 +135,9 @@ function LoginCard() {
 
       setOtp("");
       setResendCooldown(res.cooldownSeconds || 45);
-      setInfo("تم إرسال رمز التحقق إلى بريدك الإلكتروني.");
+      setInfo(
+        "تم إرسال الرمز بنجاح. إذا لم تجده تأكد من مجلد الرسائل غير المرغوب فيها (Spam)."
+      );
       setMode("verify");
     } catch {
       setError("تعذر الاتصال بالخادم، حاول مرة أخرى.");
@@ -210,7 +212,9 @@ function LoginCard() {
       }
       setOtp("");
       setResendCooldown(res.cooldownSeconds || 45);
-      setInfo("تم إرسال رمز جديد إلى بريدك الإلكتروني.");
+      setInfo(
+        "تم إرسال رمز جديد بنجاح. إذا لم تجده تأكد من مجلد الرسائل غير المرغوب فيها (Spam)."
+      );
     } catch {
       setError("تعذر إعادة إرسال الرمز حالياً.");
     } finally {
