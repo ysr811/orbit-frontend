@@ -4,7 +4,6 @@ import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { MessageCircle } from "lucide-react";
 import { Separator } from "@/components/ui/separator";
-import ReindexButton from "./ReindexButton";
 
 export default function MarkdownViewer({ content }) {
   return (
@@ -27,23 +26,11 @@ export default function MarkdownViewer({ content }) {
               {children}
             </h3>
           ),
-          p: ({ node, children }) => {
-            const singleChild =
-              node?.children?.length === 1 ? node.children[0] : null;
-            if (
-              singleChild?.type === "element" &&
-              singleChild?.tagName === "a" &&
-              singleChild?.properties?.href === "#reindex"
-            ) {
-              return <ReindexButton />;
-            }
-
-            return (
-              <p className="text-foreground/85 mb-4">
-                {children}
-              </p>
-            );
-          },
+          p: ({ children }) => (
+            <p className="text-foreground/85 mb-4">
+              {children}
+            </p>
+          ),
           ul: ({ children }) => (
             <ul className="list-disc list-outside mr-5 space-y-2 mb-5 text-foreground/85">
               {children}

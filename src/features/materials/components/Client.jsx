@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -10,15 +10,19 @@ import {
   SearchX,
 } from "lucide-react";
 import { useMaterialsFilter, matchesScope } from "@/features/materials/hooks/useMaterialsFilter";
+import { useSmartMaterials } from "@/features/materials/hooks/useSmartMaterials";
 import { Button } from "@/components/ui/button";
 import { Card as UiCard } from "@/components/ui/card";
 import EmptyState from "@/components/shared/EmptyState";
 import Card from "./Card";
 import FilterBar from "./FilterBar";
 import FilterDrawer from "./FilterDrawer";
+import Skeleton from "./Skeleton";
 
-export default function MaterialsClient({ summaries = [] }) {
+export default function MaterialsClient() {
   const [viewMode, setViewMode] = useState("grid");
+  const { items: summaries, isHydrated, isSyncing, syncScope } =
+    useSmartMaterials();
   const {
     filters,
     searchQuery,
@@ -41,6 +45,15 @@ export default function MaterialsClient({ summaries = [] }) {
     savedPreferences,
   } = useMaterialsFilter(summaries);
 
+  useEffect(() => {
+    if (!isHydrated) return;
+    syncScope({
+      major: filters.major,
+      level: filters.level,
+      semester: filters.semester,
+    });
+  }, [isHydrated, filters.major, filters.level, filters.semester, syncScope]);
+
   // Detect if there are no materials at all for the selected major and level
   const isLevelEmpty = useMemo(() => {
     if (!filters.level) return false;
@@ -48,6 +61,10 @@ export default function MaterialsClient({ summaries = [] }) {
       matchesScope(s, { major: filters.major, level: filters.level })
     );
   }, [summaries, filters.major, filters.level]);
+
+  if (!isHydrated || (summaries.length === 0 && isSyncing)) {
+    return <Skeleton count={10} showHeaderSkeleton />;
+  }
 
   return (
     <div className="flex-1 flex flex-col gap-4 sm:gap-5 w-full mt-4">
@@ -102,7 +119,9 @@ export default function MaterialsClient({ summaries = [] }) {
       />
 
       {filteredSummaries.length === 0 ? (
-        !hasActiveFilters ? (
+        isSyncing ? (
+          <Skeleton count={8} />
+        ) : !hasActiveFilters ? (
           <EmptyState
             icon={FolderSearch}
             title={
