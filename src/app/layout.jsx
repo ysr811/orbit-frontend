@@ -1,6 +1,7 @@
 import { Cairo, MuseoModerno } from "next/font/google";
 import "./globals.css";
 import SmoothScroll from "@/components/SmoothScroll";
+import FeedbackPrompt from "@/components/FeedbackPrompt";
 
 const cairo = Cairo({
   subsets: ["arabic", "latin"],
@@ -55,6 +56,7 @@ export default function RootLayout({ children }) {
     >
       <body className="min-h-full flex flex-col font-cairo bg-background text-foreground px-4 sm:px-6 lg:px-8">
         <SmoothScroll>{children}</SmoothScroll>
+        <FeedbackPrompt />
       </body>
     </html>
   );

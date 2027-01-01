@@ -1,4 +1,4 @@
-const PREFERENCES_KEY = "user_preferences";
+const PREFERENCES_KEY = "academic_filters";
 const FILTERS_KEY = "materials_filters";
 
 export const EMPTY_PREFERENCES = Object.freeze({

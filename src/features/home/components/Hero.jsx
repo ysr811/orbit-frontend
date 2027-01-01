@@ -37,11 +37,12 @@ export default function Hero() {
           </Button>
 
           <Button
-            render={<Link href="/decs" />}
+            render={<Link href="/decs/about-us" />}
             variant="secondary"
             size="lg"
+            className={"px-8"}
           >
-            تصفح المقالات
+            من نحن
           </Button>
         </div>
       </div>

@@ -1,6 +1,6 @@
 import { Suspense } from "react";
 import Header from "@/components/Header";
-import Footer from "@/features/home/components/Footer";
+import Footer from "@/components/Footer";
 
 export default function ContributorsLayout({ children }) {
   return (

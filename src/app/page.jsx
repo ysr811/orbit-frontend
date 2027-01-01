@@ -7,7 +7,7 @@ import FeaturesGrid from "@/features/home/components/FeaturesGrid";
 import GuidesSection from "@/features/home/components/GuidesSection";
 import Contributors from "@/features/home/components/Contributors";
 import FAQ from "@/features/home/components/FAQ";
-import Footer from "@/features/home/components/Footer";
+import Footer from "@/components/Footer";
 
 const PreferencesModal = dynamic(() =>
   import("@/components/PreferencesModal")

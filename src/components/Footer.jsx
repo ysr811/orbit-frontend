@@ -75,7 +75,7 @@ export default function Footer() {
           </div>
         </nav>
 
-        <div className="md:col-span-4 flex flex-col items-start justify-between h-full">
+        <div className="md:col-span-4 flex flex-col items-start justify-between gap-4 h-full">
           <div className="flex flex-col gap-1.5">
             <h2 className="text-xs sm:text-sm font-bold text-foreground">
               لديك أي ملاحظة أو مشكلة؟
