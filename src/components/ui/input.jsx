@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/button";
 
 const inputVariants = cva(
   [
-    "w-full min-w-0 border border-border bg-card font-cairo text-foreground shadow-none transition-all duration-150 outline-none",
+    "w-full min-w-0 border border-border font-cairo text-foreground shadow-none transition-all duration-150 outline-none",
     "placeholder:text-muted-foreground/60 placeholder:font-cairo",
     "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
     "disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 disabled:bg-muted/50",
@@ -18,6 +18,10 @@ const inputVariants = cva(
   ].join(" "),
   {
     variants: {
+      variant: {
+        default: "bg-card",
+        secondary: "bg-muted/60 hover:bg-muted/80",
+      },
       size: {
         sm: "h-9 md:h-8 rounded-lg md:rounded-md px-3 py-1.5 text-xs",
         default:
@@ -26,6 +30,7 @@ const inputVariants = cva(
       },
     },
     defaultVariants: {
+      variant: "default",
       size: "default",
     },
   }
@@ -47,6 +52,7 @@ function Input({
   className,
   containerClassName,
   type,
+  variant = "default",
   size = "default",
   startIcon,
   endIcon,
@@ -67,7 +73,7 @@ function Input({
       type={type}
       data-slot="input"
       className={cn(
-        inputVariants({ size }),
+        inputVariants({ variant, size }),
         hasStart && "ps-10",
         endIcon && hasClearableValue ? "pe-16" : hasEnd && "pe-10",
         className

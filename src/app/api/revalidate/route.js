@@ -1,6 +1,6 @@
 import crypto from "node:crypto";
 import { revalidateTag } from "next/cache";
-import { getBackendUrl } from "@/features/materials/api/materials";
+import { getBackendUrl } from "@/features/materials/services/materials";
 
 function verifySecret(providedSecret, expectedSecret) {
   if (!providedSecret || !expectedSecret) return false;

@@ -29,7 +29,7 @@ export default function DocArticleView({ doc, content, prevDoc, nextDoc }) {
           {prevDoc ? (
             <Button
               size="lg"
-              className="w-full min-w-0"
+              className="w-full min-w-0 py-6 lg:py-12"
               variant="outline"
               icon={<ArrowRight className="shrink-0" />}
               render={<Link href={`/decs/${prevDoc.slug}`} />}
@@ -43,7 +43,7 @@ export default function DocArticleView({ doc, content, prevDoc, nextDoc }) {
           {nextDoc && (
             <Button
               size="lg"
-              className="w-full min-w-0"
+              className="w-full min-w-0 py-6 lg:py-12"
               variant="outline"
               icon={<ArrowLeft className="shrink-0" />}
               iconPosition="end"

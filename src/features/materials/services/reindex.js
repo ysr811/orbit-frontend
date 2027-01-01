@@ -1,7 +1,7 @@
 "use server";
 
 import { updateTag } from "next/cache";
-import { getBackendUrl } from "@/features/materials/api/materials";
+import { getBackendUrl } from "./materials";
 
 /**
  * Server Action that asks the Express backend to re-index Google Drive

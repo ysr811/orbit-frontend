@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import HeroOrb from "./HeroOrb";
+import HeroOrb from "@/components/shared/HeroOrb";
 
 export default function Hero() {
   return (

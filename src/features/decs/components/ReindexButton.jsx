@@ -3,7 +3,7 @@
 import { useState, useTransition, useRef, useLayoutEffect } from "react";
 import { RefreshCw, CheckCircle2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { revalidateMaterialsAction } from "@/app/actions/reindex";
+import { revalidateMaterialsAction } from "@/features/materials/services/reindex";
 
 export default function ReindexButton() {
   const [isPending, startTransition] = useTransition();
